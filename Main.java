@@ -64,7 +64,7 @@ public class Main {
         JTextArea summaryArea = new JTextArea();
         summaryArea.setBounds(20, 215, 360, 240);
         frame.add(summaryArea);
-        frame.setVisible(true);
+       
 
     }
 }
