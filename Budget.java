@@ -45,7 +45,7 @@ public class Budget
     public void remove(String item) {
         int index = -1;
         for (int i = 0; i < items.size(); i++) {
-            if (items.get(i).startsWith(item + " ($")) {
+            if (items.get(i).startsWith(item)) {
                 index = i;
                 break;
             }
