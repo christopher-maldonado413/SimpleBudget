@@ -3,8 +3,6 @@ import java.util.HashMap;
 
 public class Budget 
 {
-    private String item;
-    private double amount;
     private double totalBudget;
     private double spentAmount;
     private double remainingBudget;
@@ -15,11 +13,9 @@ public class Budget
     private ArrayList<String> categories;
 
     public Budget() {
-        this.item = "";
-        this.amount = 0.0;
-        this.totalBudget = 0.0;
-        this.spentAmount = 0.0;
-        this.remainingBudget = 0.0;
+        this.totalBudget = 0.00;
+        this.spentAmount = 0.00;
+        this.remainingBudget = 0.00;
         this.category = "";
         this.description = "";
         this.items = new ArrayList<>();
@@ -28,8 +24,6 @@ public class Budget
     }
 
     public void add(String item, double amount, String category) {
-        this.item = item;
-        this.amount = amount;
         this.category = category;
         spentAmount += amount;
         remainingBudget = totalBudget - spentAmount;

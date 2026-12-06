@@ -1,20 +1,13 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) {
         Budget budget = new Budget();
 
-        ArrayList<String> itemNames = new ArrayList<String>();
-        ArrayList<String> itemCategories = new ArrayList<String>();
-        ArrayList<Double> itemAmounts = new ArrayList<Double>();
-        ArrayList<String> categories = new ArrayList<String>();
-        ArrayList<Double> categoryTotals = new ArrayList<Double>();
-
         JFrame frame = new JFrame("Budget Tracker");
-        frame.setSize(780, 520);
+        frame.setSize(400, 550);
         frame.setLayout(null);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         JLabel totalLabel = new JLabel("Total Budget:");
@@ -64,7 +57,65 @@ public class Main {
         JTextArea summaryArea = new JTextArea();
         summaryArea.setBounds(20, 215, 360, 240);
         frame.add(summaryArea);
-       
 
+        JLabel warningLabel = new JLabel("");
+        warningLabel.setBounds(20, 460, 400, 25);
+        warningLabel.setForeground(Color.RED);
+        frame.add(warningLabel);
+
+        summaryArea.setText(budget.printSummary());
+
+        setBtn.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                double total = Double.parseDouble(totalField.getText());
+                budget.setTotalBudget(total);
+                if (budget.getRemainingBudget() < 0) {
+                    warningLabel.setText("Warning: You have exceeded your budget!");
+                } else {
+                    warningLabel.setText("");
+                }
+                summaryArea.setText(budget.printSummary());
+            }
+        });
+
+        addBtn.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                String item = nameField.getText();
+                String category = categoryField.getText();
+                double amount = Double.parseDouble(amountField.getText());
+
+                budget.add(item, amount, category);
+
+                if (budget.getRemainingBudget() < 0) {
+                    warningLabel.setText("Warning: You have exceeded your budget!");
+                } else {
+                    warningLabel.setText("");
+                }
+
+                summaryArea.setText(budget.printSummary());
+
+                nameField.setText("");
+                amountField.setText("");
+                categoryField.setText("");
+            }
+        });
+
+        removeBtn.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                String item = nameField.getText();
+                budget.remove(item);
+
+                if (budget.getRemainingBudget() < 0) {
+                    warningLabel.setText("Warning: You have exceeded your budget!");
+                } else {
+                    warningLabel.setText("");
+                }
+
+                summaryArea.setText(budget.printSummary());
+                nameField.setText("");
+            }
+        });
+
+        frame.setVisible(true);
     }
 }
